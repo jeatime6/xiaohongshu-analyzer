@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小红书单篇诊断报告</title>
+<style>
+  :root{
+    --bg:#fff7f8; --card:#ffffff; --ink:#2b2b2b; --sub:#6b6b6b;
+    --red:#ff2e4d; --red-soft:#ffe3e8; --good:#1faa6b; --good-soft:#e3f7ee;
+    --warn:#e8820c; --warn-soft:#fdeed8; --line:#f0e3e6; --shadow:0 2px 14px rgba(255,46,77,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  header.top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .badge{background:var(--red);color:#fff;font-size:12px;font-weight:600;
+    padding:3px 10px;border-radius:999px;letter-spacing:.5px}
+  h1{font-size:24px;margin:14px 0 2px;font-weight:700}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+  .verdict{border-left:5px solid var(--red);background:linear-gradient(180deg,#fff,#fffafb)}
+  .verdict h2{margin:0 0 6px;font-size:15px;color:var(--red);letter-spacing:.3px}
+  .verdict p{margin:0;font-size:17px;font-weight:600;line-height:1.6}
+  h2.sec{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+  h2.sec .dot{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block}
+  p,li{font-size:15px}
+  .sub{color:var(--sub);font-size:13px}
+  table.metrics{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+  table.metrics th,table.metrics td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  table.metrics th{color:var(--sub);font-weight:600;font-size:12.5px}
+  table.metrics td:first-child{font-weight:600}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill.good{background:var(--good-soft);color:var(--good)}
+  .pill.bad{background:var(--red-soft);color:var(--red)}
+  .pill.mid{background:var(--warn-soft);color:var(--warn)}
+  .why li{margin:8px 0}
+  ol.actions{counter-reset:a;list-style:none;padding:0;margin:0}
+  ol.actions li{counter-increment:a;position:relative;padding:12px 12px 12px 46px;margin:10px 0;
+    background:#fffafb;border:1px solid var(--line);border-radius:12px}
+  ol.actions li::before{content:counter(a);position:absolute;left:12px;top:12px;width:24px;height:24px;
+    background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:700}
+  ol.actions li b{display:block;margin-bottom:2px}
+  .note{font-size:12.5px;color:var(--sub);border-top:1px dashed var(--line);margin-top:24px;padding-top:14px}
+  .curve{font-size:14px;background:#fffafb;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 顶部 -->
+  <header class="top"><span class="badge">小红书单篇诊断</span></header>
+  <h1>《笔记标题》复盘</h1>
+  <div class="meta">账号定位 · 粉丝量级 ｜ 数据范围 ｜ 生成日期</div>
+
+  <!-- 一句话结论 -->
+  <div class="card verdict">
+    <h2>一句话结论</h2>
+    <p>把"推到第几级、卡在哪、根因是什么"用一句话讲清楚。</p>
+  </div>
+
+  <!-- 推流走势诊断 -->
+  <div class="card">
+    <h2 class="sec"><span class="dot"></span>推流走势诊断</h2>
+    <p>说明曲线形态(单峰速死 / 阶梯多峰 / 慢热 / 平稳长尾)、被推到第几级、在哪一步断的。</p>
+    <div class="curve">曲线描述：例如「首小时冲到 200，2–3 小时跌到二三十，之后贴地走个位数」。</div>
+  </div>
+
+  <!-- 质量互动率体检 -->
+  <div class="card">
+    <h2 class="sec"><span class="dot"></span>质量互动率体检</h2>
+    <p class="sub">按平台权重排序：分享 ≳ 评论 &gt; 点赞 ≈ 收藏 ≫ 观看</p>
+    <table class="metrics">
+      <thead><tr><th>指标</th><th>数值</th><th>vs 账号均值</th><th>判定</th></tr></thead>
+      <tbody>
+        <tr><td>分享率</td><td>0.44%</td><td>偏低</td><td><span class="pill bad">短板</span></td></tr>
+        <tr><td>评论率</td><td>0.67%</td><td>偏低</td><td><span class="pill bad">短板</span></td></tr>
+        <tr><td>收藏率</td><td>1.7%</td><td>一般</td><td><span class="pill mid">待提升</span></td></tr>
+        <tr><td>点赞率</td><td>14.4%</td><td>不低</td><td><span class="pill good">尚可</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 根因归因 -->
+  <div class="card">
+    <h2 class="sec"><span class="dot"></span>根因归因</h2>
+    <ul class="why">
+      <li>把"曲线在哪断 ↔ 哪个互动率拖后腿 ↔ 内容细节"接起来,逐条说清为什么。</li>
+      <li>每条都挂这条笔记的具体数字和内容细节,不写通用话术。</li>
+    </ul>
+  </div>
+
+  <!-- 改进动作 -->
+  <div class="card">
+    <h2 class="sec"><span class="dot"></span>改进动作（按对推流的帮助大小排序）</h2>
+    <ol class="actions">
+      <li><b>动作标题</b>具体怎么做,并说明对应提升哪个质量信号、有助于进入哪一级流量池。</li>
+      <li><b>动作标题</b>……</li>
+      <li><b>动作标题</b>……</li>
+    </ol>
+  </div>
+
+  <div class="note">数据有限或缺失处会如实标注,结论待更多数据验证。本报告为单篇诊断,非横向对比。</div>
+</div>
+</body>
+</html>
