@@ -1,0 +1,24 @@
+README.md
+  s_4e2ce02d6d866e::t_f49c952c5dedfb 1-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.28-trip",
+  "base_commit_sha": "638c6cbd259c7b5246826612d5614eda356785a1",
+  "prompts": {},
+  "humans": {
+    "h_28420d63da8937": {
+      "author": "deng_l <deng_l@trip.com>"
+    }
+  },
+  "sessions": {
+    "s_4e2ce02d6d866e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f2269-b0c7-7d22-835f-d145f349c464",
+        "model": "gpt-5.4-2026-03-05"
+      },
+      "human_author": "deng_l <deng_l@trip.com>"
+    }
+  }
+}
